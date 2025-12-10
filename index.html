@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asana Stopwatch Widget</title>
+    <script src="https://app.asana.com/api/1.0/app-components.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, 
+                         "Helvetica Neue", Arial, sans-serif;
+            padding: 24px;
+            background: #ffffff;
+            color: #151b26;
+        }
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+        }
+        .timer-display {
+            font-size: 56px;
+            font-weight: 700;
+            text-align: center;
+            margin: 24px 0;
+            color: #151b26;
+            font-variant-numeric: tabular-nums;
+            letter-spacing: -0.02em;
+        }
+        .controls {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            margin-bottom: 24px;
+        }
+        .controls button {
+            padding: 12px 24px;
+            font-size: 15px;
+            font-weight: 500;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+        .controls button:hover:not(:disabled) {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        .controls button:active:not(:disabled) {
+            transform: translateY(0);
+        }
+        .controls button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        .btn-start {
+            background: #14cc80;
+            color: white;
+        }
+        .btn-start:hover:not(:disabled) {
+            background: #12b872;
+        }
+        .btn-stop {
+            background: #ff5263;
+            color: white;
+        }
+        .btn-stop:hover:not(:disabled) {
+            background: #e6495a;
+        }
+        .btn-reset {
+            background: #6d6e78;
+            color: white;
+        }
+        .btn-reset:hover:not(:disabled) {
+            background: #5e5f68;
+        }
+        .stats {
+            background: #f6f8f9;
+            border-radius: 8px;
+            padding: 16px;
+            text-align: center;
+        }
+        .stats-label {
+            font-size: 13px;
+            color: #6d6e78;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 500;
+        }
+        .stats-value {
+            font-size: 24px;
+            font-weight: 600;
+            color: #151b26;
+        }
+        .status {
+            text-align: center;
+            margin-top: 16px;
+            font-size: 13px;
+            color: #6d6e78;
+        }
+        .status.running {
+            color: #14cc80;
+            font-weight: 500;
+        }
+        .error {
+            background: #fff3f3;
+            border: 1px solid #ff5263;
+            border-radius: 8px;
+            padding: 12px;
+            margin-top: 16px;
+            font-size: 13px;
+            color: #c92a3a;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="timer-display" id="timer">00:00:00</div>
+        
+        <div class="controls">
+            <button class="btn-start" id="startBtn">Start</button>
+            <button class="btn-stop" id="stopBtn" disabled>Stop</button>
+            <button class="btn-reset" id="resetBtn">Reset</button>
+        </div>
+        
+        <div class="stats">
+            <div class="stats-label">Total Time Logged</div>
+            <div class="stats-value" id="totalTime">0h 0m</div>
+        </div>
+        
+        <div class="status" id="status">Ready to track time</div>
+        <div class="error" id="error" style="display: none;"></div>
+    </div>
+
+    <script src="stopwatch.js"></script>
+</body>
+</html>
